@@ -17,7 +17,7 @@ function getComputerChoice() {
     }
 }
 
-let getHumanChoice = () => prompt("Enter your choice");
+let getHumanChoice = function () { return prompt("Enter your choice");};
 
 let humanScore = 0;
 let computerScore = 0;
@@ -34,7 +34,7 @@ function playRound(humanChoice, computerChoice) {
         // display "You lose! computerChoice beats humanChoice!"
         // increment computerScore
         console.log(`You lose! ${computerChoice} beats ${humanChoice}!`);
-        computerChoice++;
+        computerScore++;
     }
     // else if ((computerChoice == "rock" && humanChoice == "paper") ||
     //     (computerChoice == "paper" && humanChoice == "scissor") ||
@@ -54,7 +54,28 @@ function playRound(humanChoice, computerChoice) {
     }
 }
 
-const humanSelection = getHumanChoice();
-const computerSelection = getComputerChoice();
 
-playRound(humanSelection, computerSelection);
+function playGame(){
+    for (let i = 0; i < 5; i++){
+        let humanSelection = getHumanChoice();
+        let computerSelection = getComputerChoice();
+        playRound(humanSelection, computerSelection);
+    }
+
+    let text = "";
+
+    if (computerScore > humanScore) {
+        text = "You lose!\n";
+    } else if (humanScore > computerScore) {
+        text = "You win!\n";
+    } else {
+        text = "It's a draw. \n";
+    }
+
+    text += `Computer Score: ${computerScore}\n`;
+    text += `Human Score: ${humanScore}`;
+
+    alert(text);
+}
+
+playGame();
