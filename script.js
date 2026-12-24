@@ -17,7 +17,8 @@ function getComputerChoice() {
     }
 }
 
+let getHumanChoice = () => prompt("Enter your choice");
 
 for (let i = 0; i < 10; i++){
-    console.log(getComputerChoice());
+    console.log(getHumanChoice());
 }
