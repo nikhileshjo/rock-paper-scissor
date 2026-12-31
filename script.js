@@ -15,6 +15,13 @@ let humanScore = 0;
 let computerScore = 0;
 let roundCnt = 0;
 
+function reset() {
+    document.querySelector("#result").innerHTML = "";
+    humanScore = 0;
+    computerScore = 0;
+    roundCnt = 0;
+}
+
 function playRound(humanChoice, computerChoice) {
     humanChoice = humanChoice.toLowerCase();
     let resultText;
@@ -34,7 +41,7 @@ function playRound(humanChoice, computerChoice) {
         resultText = "Draw!";
     }
 
-    const html = document.querySelector("html");
+    const html = document.querySelector("#result");
     const result = document.createElement("p");
     result.innerText = resultText;
     html.appendChild(result);
@@ -44,6 +51,7 @@ function playRound(humanChoice, computerChoice) {
 function playGame(userInput){
     let humanSelection = userInput;
     let computerSelection = getComputerChoice();
+    if (roundCnt >= 5) reset();
     playRound(humanSelection, computerSelection);
     roundCnt++;
 
@@ -61,12 +69,10 @@ function playGame(userInput){
         text += `Computer Score: ${computerScore}\n`;
         text += `Human Score: ${humanScore}`;
 
-        const html = document.querySelector("html");
+        const html = document.querySelector("#result");
         const result = document.createElement("p");
         result.innerText = text;
         html.appendChild(result);
-    } else if (roundCnt > 5) {
-        roundCnt = 1;
     }
 }
 
