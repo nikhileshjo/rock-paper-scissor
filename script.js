@@ -13,6 +13,7 @@ function getComputerChoice() {
 
 let humanScore = 0;
 let computerScore = 0;
+let roundCnt = 0;
 
 function playRound(humanChoice, computerChoice) {
     humanChoice = humanChoice.toLowerCase();
@@ -40,32 +41,38 @@ function playRound(humanChoice, computerChoice) {
 }
 
 
-function playGame(){
-    for (let i = 0; i < 5; i++){
-        let humanSelection = getHumanChoice();
-        let computerSelection = getComputerChoice();
-        playRound(humanSelection, computerSelection);
+function playGame(userInput){
+    let humanSelection = userInput;
+    let computerSelection = getComputerChoice();
+    playRound(humanSelection, computerSelection);
+    roundCnt++;
+
+    if (roundCnt == 5) {
+        let text = "";
+
+        if (computerScore > humanScore) {
+            text = "You lose!\n";
+        } else if (humanScore > computerScore) {
+            text = "You win!\n";
+        } else {
+            text = "It's a draw. \n";
+        }
+
+        text += `Computer Score: ${computerScore}\n`;
+        text += `Human Score: ${humanScore}`;
+
+        const html = document.querySelector("html");
+        const result = document.createElement("p");
+        result.innerText = text;
+        html.appendChild(result);
+    } else if (roundCnt > 5) {
+        roundCnt = 1;
     }
-
-    let text = "";
-
-    if (computerScore > humanScore) {
-        text = "You lose!\n";
-    } else if (humanScore > computerScore) {
-        text = "You win!\n";
-    } else {
-        text = "It's a draw. \n";
-    }
-
-    text += `Computer Score: ${computerScore}\n`;
-    text += `Human Score: ${humanScore}`;
-
-    alert(text);
 }
 
 const buttons = document.querySelector("div");
 buttons.addEventListener("click", (button) => {
     let targetId = button.target.id;
     console.log(targetId);
-    playRound(targetId, getComputerChoice());
+    playGame(targetId);
 });
