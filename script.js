@@ -11,8 +11,6 @@ function getComputerChoice() {
     }
 }
 
-let getHumanChoice = function () { return prompt("Enter your choice");};
-
 let humanScore = 0;
 let computerScore = 0;
 
@@ -59,4 +57,9 @@ function playGame(){
     alert(text);
 }
 
-playGame();
+const buttons = document.querySelector("div");
+buttons.addEventListener("click", (button) => {
+    let targetId = button.target.id;
+    console.log(targetId);
+    playRound(targetId, getComputerChoice());
+});
