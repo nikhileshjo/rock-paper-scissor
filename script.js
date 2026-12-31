@@ -16,21 +16,27 @@ let computerScore = 0;
 
 function playRound(humanChoice, computerChoice) {
     humanChoice = humanChoice.toLowerCase();
+    let resultText;
     if ((humanChoice == "rock" && computerChoice == "paper") ||
          (humanChoice == "paper" && computerChoice == "scissor") ||
          (humanChoice == "scissor" && computerChoice == "rock")) {
-        console.log(`You lose! ${computerChoice} beats ${humanChoice}!`);
+        resultText = `You lose! ${computerChoice} beats ${humanChoice}!`;
         computerScore++;
     }
     else if ((computerChoice == "rock" && humanChoice == "paper") ||
          (computerChoice == "paper" && humanChoice == "scissor") ||
          (computerChoice == "scissor" && humanChoice == "rock")) {
-        console.log(`You win! ${humanChoice} beats ${computerChoice}!`);
+        resultText = `You win! ${humanChoice} beats ${computerChoice}!`;
         humanScore++;
     }
     else {
-        console.log("Draw!")
+        resultText = "Draw!";
     }
+
+    const html = document.querySelector("html");
+    const result = document.createElement("p");
+    result.innerText = resultText;
+    html.appendChild(result);
 }
 
 
